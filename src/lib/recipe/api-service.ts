@@ -2,6 +2,7 @@ import { processRecipe } from "./api.functions";
 import { mapBackendRecipe } from "./map-backend";
 import { getPendingTranscript, loadStoredRecipe, saveRecipe } from "./recipe-store";
 import type { ExtractOptions, RecipeService } from "./service";
+import { SAMPLE_RECIPE } from "./sample-recipe";
 import { ExtractionError } from "./types";
 import { validateVideoUrl } from "./validate-url";
 
@@ -86,6 +87,7 @@ export const apiRecipeService: RecipeService = {
   },
 
   async getRecipe(id: string) {
+    if (id === SAMPLE_RECIPE.id) return SAMPLE_RECIPE;
     return loadStoredRecipe(id);
   },
 };

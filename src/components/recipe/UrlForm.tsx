@@ -1,8 +1,9 @@
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Link2 } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
+import { SAMPLE_RECIPE } from "@/lib/recipe/sample-recipe";
 import { savePendingTranscript } from "@/lib/recipe/recipe-store";
 import { validateTranscript } from "@/lib/recipe/validate-transcript";
 import { validateVideoUrl } from "@/lib/recipe/validate-url";
@@ -121,6 +122,16 @@ export function UrlForm({
         Generate recipe
         <ArrowRight aria-hidden />
       </Button>
+      <p className="mt-4 text-center text-sm text-muted-foreground">
+        Just looking?{" "}
+        <Link
+          to="/recipe/$recipeId"
+          params={{ recipeId: SAMPLE_RECIPE.id }}
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          Try an example recipe
+        </Link>
+      </p>
     </form>
   );
 }
